@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Cart | The Rasoi</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <div id="header"></div>
+
+    <main class="cart-page">
+      <!-- Cart Hero -->
+      <section class="cart-hero">
+        <span>THE RASOI</span>
+        <h1>My Shopping Cart</h1>
+        <p>Review your favourite dishes before placing your order.</p>
+      </section>
+
+      <!-- Cart Content -->
+      <section class="cart-section">
+        <div class="cart-heading">
+          <h2>Your Selected Items</h2>
+          <p>Check your order details below.</p>
+        </div>
+
+        <div class="cart-layout">
+          <!-- Cart Items -->
+          <div class="cart-items" id="cartItems">
+            <!-- Items will be added using JavaScript -->
+          </div>
+
+          <!-- Order Summary -->
+          <div class="cart-summary">
+            <h2>Order Summary</h2>
+
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="subtotal">₹0</span>
+            </div>
+
+            <div class="summary-row">
+              <span>Delivery Charges</span>
+              <span id="delivery">₹0</span>
+            </div>
+
+            <div class="summary-row total-row">
+              <span>Total Amount</span>
+              <span id="total">₹0</span>
+            </div>
+
+            <button class="checkout-btn" id="placeOrder">Place Order</button>
+
+            <a href="menu.html" class="continue-btn"> Continue Shopping </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <div id="footer"></div>
+
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+  </body>
+</html>

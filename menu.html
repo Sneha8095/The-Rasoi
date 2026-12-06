@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Menu | The Rasoi</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <div id="header"></div>
+
+    <main class="menu-page">
+      <!-- Menu Hero -->
+      <section class="menu-hero">
+        <span>FRESH & DELICIOUS</span>
+        <h1>Our Delicious Menu</h1>
+        <p>Discover the taste of happiness at The Rasoi.</p>
+      </section>
+
+      <!-- Menu Section -->
+      <section class="menu-section">
+        <div class="menu-heading">
+          <span>EXPLORE OUR FOOD</span>
+          <h2>Choose Your Favourite</h2>
+          <p>Freshly prepared with love and authentic flavours.</p>
+        </div>
+
+        <!-- Search -->
+        <div class="menu-search">
+          <input
+            type="text"
+            id="searchFood"
+            placeholder="Search your favourite food..."
+          />
+        </div>
+
+        <!-- Categories -->
+        <div class="menu-categories">
+          <button class="category-btn active" data-category="all">All</button>
+          <button class="category-btn" data-category="north">
+            North Indian
+          </button>
+          <button class="category-btn" data-category="south">
+            South Indian
+          </button>
+          <button class="category-btn" data-category="chinese">Chinese</button>
+          <button class="category-btn" data-category="snacks">Snacks</button>
+        </div>
+
+        <!-- Food Cards -->
+        <div class="menu-grid" id="menuGrid">
+          <div class="menu-card" data-category="north">
+            <img
+              src="images/Paneer-butter-masala-recipe-.jpg"
+              alt="Paneer Butter Masala"
+            />
+            <div class="menu-info">
+              <h3>Paneer Butter Masala</h3>
+              <p>Rich and creamy paneer curry.</p>
+              <div class="menu-bottom">
+                <h4>₹180</h4>
+                <button
+                  class="add-btn"
+                  data-name="Paneer Butter Masala"
+                  data-price="180"
+                >
+                  + Add
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-card" data-category="north">
+            <img src="images/special thali.jpg" alt="Special Thali" />
+            <div class="menu-info">
+              <h3>Special Thali</h3>
+              <p>A complete Indian meal.</p>
+              <div class="menu-bottom">
+                <h4>₹220</h4>
+                <button
+                  class="add-btn"
+                  data-name="Special Thali"
+                  data-price="220"
+                >
+                  + Add
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-card" data-category="south">
+            <img src="images/masala dosa.jpg" alt="Masala Dosa" />
+            <div class="menu-info">
+              <h3>Masala Dosa</h3>
+              <p>Crispy dosa with potato filling.</p>
+              <div class="menu-bottom">
+                <h4>₹100</h4>
+                <button
+                  class="add-btn"
+                  data-name="Masala Dosa"
+                  data-price="100"
+                >
+                  + Add
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-card" data-category="chinese">
+            <img src="images/images (1).jpg" alt="Veg Noodles" />
+            <div class="menu-info">
+              <h3>Veg Noodles</h3>
+              <p>Delicious noodles with fresh vegetables.</p>
+              <div class="menu-bottom">
+                <h4>₹120</h4>
+                <button
+                  class="add-btn"
+                  data-name="Veg Noodles"
+                  data-price="120"
+                >
+                  + Add
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-card" data-category="snacks">
+            <img src="images/samosa.jpg" alt="Samosa" />
+            <div class="menu-info">
+              <h3>Veg Samosa</h3>
+              <p>Crispy and tasty Indian snack.</p>
+              <div class="menu-bottom">
+                <h4>₹30</h4>
+                <button class="add-btn" data-name="Veg Samosa" data-price="30">
+                  + Add
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-card" data-category="north">
+            <img src="images/veg biryani.jpg" alt="Veg Biryani" />
+            <div class="menu-info">
+              <h3>Veg Biryani</h3>
+              <p>Flavourful rice with aromatic spices.</p>
+              <div class="menu-bottom">
+                <h4>₹150</h4>
+                <button
+                  class="add-btn"
+                  data-name="Veg Biryani"
+                  data-price="150"
+                >
+                  + Add
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p id="noResults" class="no-results" hidden>No food items found!</p>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <div id="footer"></div>
+
+    <script src="js/main.js"></script>
+    <script src="js/menu.js"></script>
+  </body>
+</html>
