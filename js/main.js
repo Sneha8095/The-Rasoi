@@ -24,107 +24,243 @@ fetch("components/footer.html")
 })
 .catch(error => console.log("Footer loading error:", error));
 
+// ================= MENU DATA =================
 
-// ================= MENU CATEGORY FILTER =================
+const menuItems = [
 
+    // PASTA
+    { name: "White Sauce Pasta", category: "pasta", price: 150, description: "Creamy white sauce pasta." },
+    { name: "Red Sauce Pasta", category: "pasta", price: 140, description: "Italian style tomato pasta." },
+    { name: "Pink Sauce Pasta", category: "pasta", price: 160, description: "Creamy pink sauce pasta." },
+    { name: "Masala Pasta", category: "pasta", price: 120, description: "Indian style spicy pasta." },
+    { name: "Tandoori Pasta", category: "pasta", price: 170, description: "Tandoori flavour pasta." },
+    { name: "Peri Peri Pasta", category: "pasta", price: 160, description: "Spicy peri peri pasta." },
+    { name: "Schezwan Pasta", category: "pasta", price: 150, description: "Spicy Schezwan pasta." },
+    { name: "Cheese Pasta", category: "pasta", price: 180, description: "Delicious cheesy pasta." },
+    { name: "Paneer Pasta", category: "pasta", price: 180, description: "Pasta with paneer cubes." },
+    { name: "Corn Cheese Pasta", category: "pasta", price: 170, description: "Corn and cheese pasta." },
+    { name: "Mexican Pasta", category: "pasta", price: 180, description: "Mexican style pasta." },
+    { name: "Veg Loaded Pasta", category: "pasta", price: 190, description: "Pasta loaded with vegetables." },
+
+    // PIZZA
+    { name: "Margherita Pizza", category: "pizza", price: 120, description: "Classic cheese pizza." },
+    { name: "Cheese Pizza", category: "pizza", price: 150, description: "Loaded with melted cheese." },
+    { name: "Farmhouse Pizza", category: "pizza", price: 200, description: "Fresh vegetable toppings." },
+    { name: "Veggie Delight Pizza", category: "pizza", price: 180, description: "Delicious vegetable pizza." },
+    { name: "Paneer Tikka Pizza", category: "pizza", price: 220, description: "Spicy paneer tikka topping." },
+    { name: "Capsicum Pizza", category: "pizza", price: 150, description: "Fresh capsicum and cheese." },
+    { name: "Corn Cheese Pizza", category: "pizza", price: 180, description: "Sweet corn with cheese." },
+    { name: "Mexican Pizza", category: "pizza", price: 200, description: "Mexican spicy topping." },
+    { name: "Tandoori Paneer Pizza", category: "pizza", price: 220, description: "Tandoori paneer topping." },
+    { name: "Peri Peri Pizza", category: "pizza", price: 190, description: "Spicy peri peri pizza." },
+    { name: "Double Cheese Pizza", category: "pizza", price: 210, description: "Extra cheese pizza." },
+    { name: "Loaded Veg Pizza", category: "pizza", price: 200, description: "Loaded vegetable pizza." },
+
+    // CHINESE
+    { name: "Veg Hakka Noodles", category: "chinese", price: 120, description: "Classic vegetable noodles." },
+    { name: "Veg Chowmein", category: "chinese", price: 110, description: "Chinese style chowmein." },
+    { name: "Schezwan Noodles", category: "chinese", price: 140, description: "Spicy Schezwan noodles." },
+    { name: "Singapore Noodles", category: "chinese", price: 150, description: "Singapore style noodles." },
+    { name: "Veg Fried Rice", category: "chinese", price: 120, description: "Rice with fresh vegetables." },
+    { name: "Schezwan Fried Rice", category: "chinese", price: 140, description: "Spicy Schezwan rice." },
+    { name: "Veg Manchurian Dry", category: "chinese", price: 130, description: "Crispy vegetable Manchurian." },
+    { name: "Veg Manchurian Gravy", category: "chinese", price: 150, description: "Manchurian in spicy gravy." },
+    { name: "Chilli Paneer Dry", category: "chinese", price: 170, description: "Spicy paneer starter." },
+    { name: "Chilli Paneer Gravy", category: "chinese", price: 180, description: "Paneer in Chinese gravy." },
+    { name: "Spring Roll", category: "chinese", price: 100, description: "Crispy vegetable spring rolls." },
+    { name: "Crispy Corn", category: "chinese", price: 130, description: "Crunchy crispy corn." },
+
+    // MAIN COURSE
+    { name: "Paneer Butter Masala", category: "main-course", price: 180, description: "Rich and creamy paneer curry." },
+    { name: "Shahi Paneer", category: "main-course", price: 190, description: "Creamy paneer gravy." },
+    { name: "Kadai Paneer", category: "main-course", price: 190, description: "Paneer cooked with kadai spices." },
+    { name: "Palak Paneer", category: "main-course", price: 180, description: "Paneer in spinach gravy." },
+    { name: "Matar Paneer", category: "main-course", price: 170, description: "Paneer and peas curry." },
+    { name: "Mix Veg", category: "main-course", price: 150, description: "Mixed vegetable curry." },
+    { name: "Dal Tadka", category: "main-course", price: 120, description: "Yellow dal with tadka." },
+    { name: "Dal Fry", category: "main-course", price: 130, description: "Traditional dal fry." },
+    { name: "Chana Masala", category: "main-course", price: 140, description: "Spicy chickpea curry." },
+    { name: "Malai Kofta", category: "main-course", price: 190, description: "Kofta in creamy gravy." },
+    { name: "Veg Kolhapuri", category: "main-course", price: 170, description: "Spicy vegetable curry." },
+    { name: "Special Veg Thali", category: "main-course", price: 220, description: "Complete Indian meal." },
+
+    // STARTERS
+    { name: "Paneer Tikka", category: "starters", price: 180, description: "Grilled spicy paneer." },
+    { name: "Hara Bhara Kebab", category: "starters", price: 140, description: "Green vegetable kebabs." },
+    { name: "Veg Seekh Kebab", category: "starters", price: 150, description: "Vegetable seekh kebab." },
+    { name: "Crispy Veg", category: "starters", price: 140, description: "Crispy vegetable starter." },
+    { name: "Cheese Balls", category: "starters", price: 130, description: "Crispy cheese balls." },
+    { name: "Chilli Potato", category: "starters", price: 120, description: "Spicy crispy potato." },
+    { name: "Honey Chilli Potato", category: "starters", price: 140, description: "Sweet and spicy potatoes." },
+    { name: "Veg Fingers", category: "starters", price: 110, description: "Crispy vegetable fingers." },
+    { name: "Tandoori Mushroom", category: "starters", price: 170, description: "Grilled spicy mushrooms." },
+    { name: "Paneer Pakoda", category: "starters", price: 130, description: "Crispy paneer fritters." },
+
+    // SNACKS
+    { name: "Veg Burger", category: "snacks", price: 80, description: "Fresh vegetable burger." },
+    { name: "Cheese Burger", category: "snacks", price: 100, description: "Burger with cheese." },
+    { name: "Paneer Burger", category: "snacks", price: 120, description: "Delicious paneer burger." },
+    { name: "Veg Sandwich", category: "snacks", price: 70, description: "Fresh vegetable sandwich." },
+    { name: "Cheese Sandwich", category: "snacks", price: 100, description: "Grilled cheese sandwich." },
+    { name: "Grilled Sandwich", category: "snacks", price: 90, description: "Toasted vegetable sandwich." },
+    { name: "Club Sandwich", category: "snacks", price: 130, description: "Special layered sandwich." },
+    { name: "French Fries", category: "snacks", price: 80, description: "Crispy golden fries." },
+    { name: "Peri Peri Fries", category: "snacks", price: 100, description: "Spicy peri peri fries." },
+    { name: "Garlic Bread", category: "snacks", price: 90, description: "Garlic butter bread." },
+    { name: "Cheese Garlic Bread", category: "snacks", price: 120, description: "Cheesy garlic bread." },
+    { name: "Veg Momos", category: "snacks", price: 80, description: "Steamed vegetable momos." },
+
+    // BEVERAGES
+    { name: "Tea", category: "beverages", price: 20, description: "Fresh Indian tea." },
+    { name: "Coffee", category: "beverages", price: 40, description: "Hot refreshing coffee." },
+    { name: "Cold Coffee", category: "beverages", price: 80, description: "Chilled creamy coffee." },
+    { name: "Hot Chocolate", category: "beverages", price: 90, description: "Rich hot chocolate." },
+    { name: "Fresh Lime Soda", category: "beverages", price: 50, description: "Refreshing lime soda." },
+    { name: "Lemon Iced Tea", category: "beverages", price: 60, description: "Chilled lemon iced tea." },
+    { name: "Chocolate Milkshake", category: "beverages", price: 100, description: "Chocolate milkshake." },
+    { name: "Oreo Shake", category: "beverages", price: 110, description: "Creamy Oreo shake." },
+    { name: "Vanilla Shake", category: "beverages", price: 90, description: "Vanilla milkshake." },
+    { name: "Mango Shake", category: "beverages", price: 90, description: "Fresh mango shake." },
+
+    // DESSERTS
+    { name: "Gulab Jamun", category: "desserts", price: 50, description: "Sweet soft gulab jamun." },
+    { name: "Rasmalai", category: "desserts", price: 70, description: "Delicious creamy rasmalai." },
+    { name: "Vanilla Ice Cream", category: "desserts", price: 60, description: "Classic vanilla ice cream." },
+    { name: "Chocolate Ice Cream", category: "desserts", price: 70, description: "Chocolate ice cream." },
+    { name: "Butterscotch Ice Cream", category: "desserts", price: 70, description: "Butterscotch ice cream." },
+    { name: "Brownie", category: "desserts", price: 90, description: "Soft chocolate brownie." },
+    { name: "Chocolate Brownie with Ice Cream", category: "desserts", price: 130, description: "Brownie with ice cream." },
+    { name: "Chocolate Sundae", category: "desserts", price: 110, description: "Chocolate ice cream sundae." },
+    { name: "Fruit Salad", category: "desserts", price: 80, description: "Fresh seasonal fruit salad." },
+    { name: "Kulfi", category: "desserts", price: 50, description: "Traditional Indian kulfi." }
+
+];
+
+// ================= DISPLAY MENU =================
+
+ // ================= DISPLAY MENU =================
+
+const menuGrid = document.getElementById("menuGrid");
 const categoryButtons = document.querySelectorAll(".category-btn");
-const menuCards = document.querySelectorAll(".menu-card");
 const searchInput = document.getElementById("searchFood");
 const noResults = document.getElementById("noResults");
 
-if (categoryButtons.length > 0 && searchInput && noResults) {
+if (menuGrid) {
 
     let selectedCategory = "all";
 
-    function filterMenu() {
+    function displayMenu() {
 
-        const searchValue = searchInput.value.toLowerCase();
-        let visibleCount = 0;
+        const searchValue = searchInput
+            ? searchInput.value.toLowerCase().trim()
+            : "";
 
-        menuCards.forEach(card => {
-
-            const category = card.dataset.category;
-            const foodName = card.querySelector("h3").textContent.toLowerCase();
+        const filteredItems = menuItems.filter(item => {
 
             const categoryMatch =
-                selectedCategory === "all" || category === selectedCategory;
+                selectedCategory === "all" ||
+                item.category === selectedCategory;
 
-            const searchMatch = foodName.includes(searchValue);
+            const searchMatch =
+                item.name.toLowerCase().includes(searchValue);
 
-            if (categoryMatch && searchMatch) {
-                card.style.display = "block";
-                visibleCount++;
-            } else {
-                card.style.display = "none";
-            }
+            return categoryMatch && searchMatch;
+        });
+
+        menuGrid.innerHTML = "";
+
+        filteredItems.forEach(item => {
+
+            const row = document.createElement("div");
+            row.className = "menu-card";
+
+            row.innerHTML = `
+                <div class="menu-info">
+                    <h3>${item.name}</h3>
+                    <p>${item.description}</p>
+                </div>
+
+                <div class="menu-bottom">
+                    <h4>₹${item.price}</h4>
+
+                    <button
+                        class="add-btn"
+                        data-name="${item.name}"
+                        data-price="${item.price}">
+                        + Add
+                    </button>
+                </div>
+            `;
+
+            menuGrid.appendChild(row);
 
         });
 
-        noResults.hidden = visibleCount !== 0;
+        if (noResults) {
+            noResults.hidden = filteredItems.length !== 0;
+        }
     }
 
     categoryButtons.forEach(button => {
 
         button.addEventListener("click", () => {
 
-            categoryButtons.forEach(btn => btn.classList.remove("active"));
+            categoryButtons.forEach(btn =>
+                btn.classList.remove("active")
+            );
 
             button.classList.add("active");
 
             selectedCategory = button.dataset.category;
 
-            filterMenu();
-
+            displayMenu();
         });
 
     });
 
-    searchInput.addEventListener("input", filterMenu);
+    if (searchInput) {
+        searchInput.addEventListener("input", displayMenu);
+    }
 
+    displayMenu();
 }
-
 
 // ================= ADD TO CART =================
 
-const addButtons = document.querySelectorAll(".add-btn");
+document.addEventListener("click", function(event) {
 
-addButtons.forEach(button => {
+    const button = event.target.closest(".add-btn");
 
-    button.addEventListener("click", () => {
+    if (!button) return;
 
-        const name = button.dataset.name;
-        const price = Number(button.dataset.price);
+    const name = button.dataset.name;
+    const price = Number(button.dataset.price);
 
-        if (!name || !Number.isFinite(price) || price <= 0) {
-            alert("Food item details are missing!");
-            return;
-        }
+    if (!name || !Number.isFinite(price) || price <= 0) {
+        alert("Food item details are missing!");
+        return;
+    }
 
-        let cart = JSON.parse(localStorage.getItem("rasoiCart")) || [];
+    let cart = JSON.parse(localStorage.getItem("rasoiCart")) || [];
 
-        const existingItem = cart.find(item => item.name === name);
+    const existingItem = cart.find(item => item.name === name);
 
-        if (existingItem) {
+    if (existingItem) {
+        existingItem.quantity++;
+    } else {
+        cart.push({
+            name: name,
+            price: price,
+            quantity: 1
+        });
+    }
 
-            existingItem.quantity++;
+    localStorage.setItem("rasoiCart", JSON.stringify(cart));
 
-        } else {
-
-            cart.push({
-                name: name,
-                price: price,
-                quantity: 1
-            });
-
-        }
-
-        localStorage.setItem("rasoiCart", JSON.stringify(cart));
-
-        alert(name + " added to cart!");
-
-    });
+    alert(name + " added to cart!");
 
 });
+
 
 
 // ================= CART PAGE =================
